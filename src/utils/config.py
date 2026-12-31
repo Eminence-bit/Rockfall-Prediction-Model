@@ -1,6 +1,5 @@
 """Configuration management utilities."""
 
-import os
 import yaml
 from typing import Any, Dict, Optional
 from pathlib import Path
@@ -93,7 +92,7 @@ class ConfigManager:
         save_path = path or self.config_path
         
         # Create directory if it doesn't exist
-        os.makedirs(os.path.dirname(save_path), exist_ok=True)
+        Path(save_path).parent.mkdir(parents=True, exist_ok=True)
         
         with open(save_path, 'w') as file:
             yaml.dump(self._config, file, default_flow_style=False, indent=2)
